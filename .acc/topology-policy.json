@@ -1,0 +1,46 @@
+{
+  "active_oracle_packs": [
+    "core_universal"
+  ],
+  "allowed_docs_subdirs": [
+    "architecture",
+    "operations"
+  ],
+  "allowed_root_files": [
+    ".gitignore",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "PRODUCT_CONSTITUTION.toml",
+    "PROJECT_CONTROL.md",
+    "README.md"
+  ],
+  "allowed_top_level_dirs": [
+    ".acc",
+    ".github",
+    "docs",
+    "governance",
+    "scripts",
+    "src",
+    "tests"
+  ],
+  "authorized_crates": [],
+  "banned_filename_patterns": [
+    "*utils*",
+    "*helpers*",
+    "misc.*",
+    "*_v2.*",
+    "*_new.*",
+    "*_old.*",
+    "*_tmp.*",
+    "*_temp.*"
+  ],
+  "enforce_commit_provenance": true,
+  "enforce_first_pass_quality_v2": true,
+  "forbid_tracked_cargo_config": true,
+  "max_crate_src_depth": 2,
+  "max_new_file_nonblank_loc": 420,
+  "profile": "research-architecture",
+  "repo": "witthaya-quant/Agentic_System_Lab",
+  "schema_version": "acc-topology-policy/v1"
+}

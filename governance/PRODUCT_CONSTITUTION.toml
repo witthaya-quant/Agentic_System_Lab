@@ -1,0 +1,37 @@
+[product]
+code = "ASL"
+name = "Agentic System Lab"
+ip_scope = "COMMERCIAL_PRODUCT_IP"
+drive_arch_id = "1LbJ7rC8eNftgVQ60vylzxLIbzIqOG3u6"
+date = "2026-12-23"
+
+[architecture_boundaries]
+domain = ["ui", "renderer", "cli", "order_wire", "flatten", "tests"]
+core = ["ui", "renderer", "frontend", "tests"]
+strategy = ["order_wire", "flatten", "ui", "renderer", "tests"]
+
+[architecture_dag]
+forbidden_edges = [["ui-*", "*storage*"], ["ui-*", "*burn*"], ["*mini*", "*quant*"], ["*mini*", "*whitebox*"]]
+
+[nfr_gates]
+new_py_headroom_loc = 420
+new_rs_headroom_loc = 300
+max_py_loc = 600
+max_rs_loc = 400
+max_new_fn_cc = 12
+max_pr_prod_added_loc = 1200
+min_redteam_vectors = 5
+max_agent_contract_lines = 90
+max_files_per_module_dir = 25
+zero_alloc_hot_paths = ["hot_path/", "03_execution_wire/"]
+enforce_decimal_money = false
+
+[security_capabilities]
+allow_unsafe_paths = []
+local_only_prefixes = ["crates/00_alpha_secret/"]
+
+[denylist]
+banned_tokens = ["mistral.rs", "mistralrs", "candle-core", "candle-nn", "langchain", "langgraph", "witthaya-quant/mml-os", "W_offline", ".athw"]
+
+[waivers]
+active_adr = ""

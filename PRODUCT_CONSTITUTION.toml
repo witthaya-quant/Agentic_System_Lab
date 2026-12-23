@@ -1,0 +1,19 @@
+[product]
+project_code = "Agentic_System_Lab"
+product_name = "Agentic_System_Lab"
+tier = "innovation-sandbox"
+ip_zone = "COMMERCIAL_PRODUCT_IP"
+target_visibility = "private"
+
+[promotion_seeds]
+pure_core_boundary_separation = true
+enforce_decimal_money = true
+
+[work_quality_gates]
+r1_prod_loc_cap = 950
+r2_prod_loc_cap = 1200
+p1_min_mutation_kill_bps = 8500
+p1_max_mutants = 12
+p1_max_equiv_waivers = 2
+p2_zero_mock_empty_home_smoke = true
+p1_p2_max_wall_ms = 45000

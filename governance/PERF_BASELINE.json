@@ -1,0 +1,8 @@
+{
+  "command": [
+    "sh",
+    "scripts/verify_runtime.sh"
+  ],
+  "max_elapsed_ms": 5000.0,
+  "max_peak_rss_mb": 256.0
+}

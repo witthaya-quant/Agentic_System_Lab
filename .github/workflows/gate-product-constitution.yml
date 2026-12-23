@@ -1,0 +1,32 @@
+name: gate-product-constitution
+permissions:
+  contents: read
+concurrency:
+  group: gate-constitution-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+jobs:
+  gate-constitution-router:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          filter: blob:none
+          persist-credentials: false
+      - name: Run Fail-Closed ARCH-GOV-FIRST-PASS-QUALITY-v2.0 (1M+ LoC O(|Delta|) Mode) & Emit QUALITY-GATE-RECEIPT/v2
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+        run: |
+          test -f scripts/verify_thin_pointer.py
+          if [ -n "$PR_BASE_SHA" ]; then
+            git fetch --no-tags --filter=blob:none --depth=50 origin "$PR_BASE_SHA"
+            python3 -I -B scripts/enforce_product_quality_gate.py --base-ref "$PR_BASE_SHA" --head-ref HEAD --diff-only --run-runtime --out-mermaid-dir /tmp/statecharts --out-receipt /tmp/quality_gate_receipt_v2.json
+          else
+            python3 -I -B scripts/enforce_product_quality_gate.py --run-runtime --out-mermaid-dir /tmp/statecharts --out-receipt /tmp/quality_gate_receipt_v2.json
+          fi

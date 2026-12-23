@@ -1,0 +1,59 @@
+{
+  "name": "CoreServiceLifecycleFSM",
+  "initial": {
+    "phase": "BOOTING",
+    "initialized": false
+  },
+  "terminal_phases": [
+    "STOPPED"
+  ],
+  "transitions": [
+    {
+      "action": "InitChecksPass",
+      "guard": {
+        "phase": "BOOTING"
+      },
+      "assign": {
+        "phase": "READY",
+        "initialized": true
+      }
+    },
+    {
+      "action": "GracefulStop",
+      "guard": {
+        "phase": "READY"
+      },
+      "assign": {
+        "phase": "STOPPED"
+      }
+    }
+  ],
+  "invariants": [
+    {
+      "name": "READY_REQUIRES_INIT",
+      "when": {
+        "phase": "READY"
+      },
+      "must": {
+        "initialized": true
+      }
+    }
+  ],
+  "able_to_fail_mutations": [
+    {
+      "name": "BypassInitToReady",
+      "inject_transitions": [
+        {
+          "action": "SkipInitBug",
+          "guard": {
+            "phase": "BOOTING"
+          },
+          "assign": {
+            "phase": "READY",
+            "initialized": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+import re, sys
+from pathlib import Path
+
+ALLOWED_HUMAN_EMAILS = {"witthayamaidee@gmail.com", "witthayatrader@gmail.com"}
+AI_WORDS = {
+    "celine", "serena", "serene", "seraphina", "athena", "freya", "grace", "lyra",
+    "zaphira", "saphira", "kyra", "atheara", "gemma", "inkling", "subagent",
+    "claude", "codex", "codexgpt", "gemini", "antigravity", "chatgpt", "openai",
+    "anthropic", "copilot", "cursor", "devin", "aider", "sweep", "bot",
+}
+msg = Path(sys.argv[1]).read_text(encoding="utf-8")
+for idx, line in enumerate(msg.splitlines(), 1):
+    m = re.match(r"^\s*(?:Co-authored-by|Signed-off-by)\s*:\s*(.+)$", line, re.IGNORECASE)
+    if m:
+        val = m.group(1).strip()
+        em = re.search(r"<([^>]+)>", val)
+        email = em.group(1).strip().lower() if em else ""
+        words = set(re.findall(r"[a-z0-9]+", val.lower()))
+        if email not in ALLOWED_HUMAN_EMAILS or (words & AI_WORDS):
+            print(f"REJECTED [ARCH-PM-002 Line {idx}]: AI/external trailer prohibited ({line}).")
+            sys.exit(1)
+if re.search(r"^Agent\s*:", msg, re.MULTILINE) and not re.search(r"^Task-ID\s*:\s*[A-Z0-9_-]+", msg, re.MULTILINE):
+    print("REJECTED: Agent-assisted commits MUST include 'Task-ID: <TASK-ID>'.")
+    sys.exit(1)

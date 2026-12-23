@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+set -eu
+HOOK_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+ROOT="$(CDPATH= cd -- "$HOOK_DIR/.." && pwd)"
+ENF="${PRIVATE_WORKS_ROOT:-$HOME/Private/CloudAgent_Operating/Private_works}/.agents/skills/universal-quality-governance/scripts/enforce_universal_quality_gate.py"
+BASE_REF=""
+if git -C "$ROOT" rev-parse --verify origin/main >/dev/null 2>&1; then
+  MERGE_BASE="$(git -C "$ROOT" merge-base HEAD origin/main)"
+  if [ "$MERGE_BASE" != "$(git -C "$ROOT" rev-parse HEAD)" ]; then
+    BASE_REF="$MERGE_BASE"
+  fi
+fi
+if [ -n "$BASE_REF" ]; then
+  if [ -f "$ENF" ]; then
+    python3 -I -B "$ENF" audit-diff --repo "$ROOT" --base "$BASE_REF" --head HEAD
+  fi
+  exec python3 -I -B "$ROOT/scripts/enforce_product_quality_gate.py" --repo-root "$ROOT" --base-ref "$BASE_REF" --diff-only --run-runtime
+fi
+if [ -f "$ENF" ]; then
+  python3 -I -B "$ENF" audit-project --root "$ROOT" --require-feature-map
+fi
+exec python3 -I -B "$ROOT/scripts/enforce_product_quality_gate.py" --repo-root "$ROOT" --run-runtime
